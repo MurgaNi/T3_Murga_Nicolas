@@ -1,0 +1,64 @@
+﻿@model IEnumerable<T3_Murga_Nicolas.Models.Libro>
+
+@{
+    ViewData["Title"] = "Lista de Libros";
+}
+
+<div class="container p-3">
+    <div class="row pt-4">
+        <div class="col-6">
+            <h2 class="text-primary">Inventario de Libros - T3</h2>
+        </div>
+        <div class="col-6 text-end">
+            <a asp-controller="Libro" asp-action="Crear" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> Registrar Nuevo Libro
+            </a>
+        </div>
+    </div>
+
+    <br /><br />
+
+    @if (Model.Count() > 0)
+    {
+        <table class="table table-bordered table-striped" style="width:100%">
+            <thead>
+                <tr>
+                    <th>Título</th>
+                    <th>Autor</th>
+                    <th>Tema</th>
+                    <th>Editorial</th>
+                    <th>Año</th>
+                    <th>Páginas</th>
+                    <th>Categoría</th>
+                    <th>Copias</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var obj in Model)
+                {
+                    <tr>
+                        <td>@obj.Titulo</td>
+                        <td>@obj.Autor</td>
+                        <td>@obj.Tema</td>
+                        <td>@obj.Editorial</td>
+                        <td>@obj.AnioPublicacion</td>
+                        <td>@obj.Paginas</td>
+                        <td>@obj.Categoria</td>
+                        <td>@obj.Copias</td>
+                        <td class="text-center">
+                            <div class="w-75 btn-group" role="group">
+                                <a asp-controller="Libro" asp-route-Id="@obj.Id" asp-action="Editar" class="btn btn-warning mx-2">Editar</a>
+                                <a asp-controller="Libro" asp-route-Id="@obj.Id" asp-action="Eliminar" class="btn btn-danger mx-2">Eliminar</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p>No existen libros registrados en el sistema actualmente.</p>
+    }
+</div>
